@@ -1,0 +1,77 @@
+# AppleFlow — Quantumult X remote filter (Loon fixed variant parity)
+# Upstream: https://github.com/Kianuni/AppleFlow
+# Local source: loon/AppleFlow-PROXY-fixed.plugin
+# Create or use an AppleAI policy group before importing. Do not assign force-policy to this resource.
+# This file is filter-only; it does not alter DNS settings, nodes, rewrites or MitM.
+# This variant ports the Loon fixed filter rules only. It does not add the separate APNs bundle.
+
+# Siri and Spotlight: direct
+HOST-SUFFIX,guzzoni.apple.com,direct
+HOST-SUFFIX,siri.apple.com,direct
+HOST,dejavu.apple.com,direct
+HOST,sequoia.apple.com,direct
+HOST-SUFFIX,smoot.apple.com,direct
+
+# Apple Intelligence and PCC: AppleAI
+HOST,gspe1-ssl.ls.apple.com,AppleAI
+HOST-SUFFIX,issuer.apple.com,AppleAI
+HOST-SUFFIX,ropes.apple.com,AppleAI
+HOST,mask-api.icloud.com,AppleAI
+HOST,mask.icloud.com,AppleAI
+HOST,mask-h2.icloud.com,AppleAI
+HOST,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,AppleAI
+HOST-SUFFIX,app.apple.com,AppleAI
+HOST-SUFFIX,apple-relay.apple.com,AppleAI
+HOST-SUFFIX,apple-relay.cloudflare.com,AppleAI
+HOST-SUFFIX,apple-relay.fastly-edge.com,AppleAI
+HOST-SUFFIX,apple-relay.akamaized.net,AppleAI
+HOST-SUFFIX,cp4.cloudflare.com,AppleAI
+
+# AI services: AppleAI
+HOST-SUFFIX,openai.com,AppleAI
+HOST-SUFFIX,chatgpt.com,AppleAI
+HOST-SUFFIX,chat.com,AppleAI
+HOST-SUFFIX,sora.com,AppleAI
+HOST-SUFFIX,oaistatic.com,AppleAI
+HOST-SUFFIX,oaiusercontent.com,AppleAI
+HOST-SUFFIX,oaistatsig.com,AppleAI
+HOST-SUFFIX,openai.com.cdn.cloudflare.net,AppleAI
+HOST,openai-api.arkoselabs.com,AppleAI
+HOST-SUFFIX,chatgpt.livekit.cloud,AppleAI
+HOST-SUFFIX,host.livekit.cloud,AppleAI
+HOST-SUFFIX,turn.livekit.cloud,AppleAI
+HOST,lens.google.com,AppleAI
+HOST-SUFFIX,gemini.google.com,AppleAI
+HOST,gemini.gstatic.com,AppleAI
+HOST,generativelanguage.googleapis.com,AppleAI
+HOST,proactivebackend-pa.googleapis.com,AppleAI
+HOST,robinfrontend-pa.googleapis.com,AppleAI
+HOST,aistudio.google.com,AppleAI
+HOST,alkalimakersuite-pa.clients6.google.com,AppleAI
+HOST-SUFFIX,deepmind.google,AppleAI
+HOST-SUFFIX,anthropic.com,AppleAI
+HOST-SUFFIX,claude.ai,AppleAI
+HOST-SUFFIX,claude.com,AppleAI
+HOST-SUFFIX,claudeusercontent.com,AppleAI
+
+# MIT License
+#
+# Copyright (c) 2026 Kianuni
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
