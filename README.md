@@ -8,6 +8,7 @@
 | --- | --- |
 | [quanx/AppleFlow.list](quanx/AppleFlow.list) | **Quantumult X 推荐版**：5 条直连、38 条交给独立的 `AppleAI` 策略组；可为 AI 服务选择与 Loon 相同的节点。 |
 | [apple-services.list](apple-services.list) | Quantumult X 原订阅地址的兼容版：同样的 43 条规则；将 `AppleAI` 替换为内置 `proxy`，无需另建策略组。 |
+| [quanx/Overseas-Adblock.conf](quanx/Overseas-Adblock.conf) | Quantumult X 海外独立配置：去广告，其余流量直连。 |
 | [loon/AppleFlow-PROXY-fixed.plugin](loon/AppleFlow-PROXY-fixed.plugin) | Loon 的 AppleFlow 兼容修正版（1.0.1）。[中文说明](loon/README.md)。 |
 
 两份 Quantumult X 规则**二选一**，不要同时导入。以 Loon 插件的 `[Rule]` 为分流事实源，三份文件的域名及精确/后缀匹配方式须保持一致；只适配客户端语法和代理策略名。基于 [AppleFlow](https://github.com/Kianuni/AppleFlow)，原作者 Kianuni，MIT 许可保留于规则文件。
@@ -49,6 +50,22 @@ dns_exclusion_list = guzzoni.apple.com, *.guzzoni.apple.com, *.siri.apple.com, d
 原版 `apple-services.list` 可在 GitHub 历史中恢复；不要叠加旧版全代理规则。新版严格采用 Loon 的已验证规则范围，不额外保留未被该规则覆盖的旧域名。
 
 [Quantumult X 官方配置示例](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)
+
+## 出国：纯去广告配置
+
+[quanx/Overseas-Adblock.conf](quanx/Overseas-Adblock.conf) 是独立的海外配置，不包含代理节点；使用 Cats-Team [AdRules](https://github.com/Cats-Team/AdRules) 原生 Quantumult X 广告域名规则，广告域名交给 reject，其他请求由 `final, direct` 直连。
+
+下载地址：
+
+```
+https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/quanx/Overseas-Adblock.conf
+```
+
+- **切换前**：先将正在使用的国内配置备份到设备或 iCloud（可能包含个人节点信息，不上传公开仓库）。把海外配置作为另一份本地文件保存。
+- 在 QuanX 的配置文件区域使用关联配置功能，分别关联国内备份和海外配置。切换时选用对应本地文件；直接下载/导入配置可能覆盖当前配置，不应直接覆盖唯一的国内配置。当前未验证客户端支持真正单击切换。
+- 海外配置使用规则分流模式（彩色风车），这样 REJECT 规则和直连兜底可同时生效。
+- 当前海外模板不自动继承现有重写。可将你已验证的去广告重写资源加入海外本地副本；如果它们依赖 MITM，沿用设备已有的可信设置，不向仓库提交证书或私钥。无需为了这份域名拦截配置安装新证书。
+- 使用任意第三方广告列表都可能误拦截；若网站异常，先禁用 AdRules 资源排查。此配置仅通过静态核查，未完成真机测试。
 
 ## Loon 使用与维护
 
