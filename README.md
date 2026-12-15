@@ -6,7 +6,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [quanx/Lei-Lite.conf](quanx/Lei-Lite.conf) | **新：国内 / 海外双模式轻量模板**，统一手动模式组，去广告持续开启。 |
+| [quanx/Lei-Lite.conf](quanx/Lei-Lite.conf) | **新：国内 / 海外双模式轻量模板**，独立日常与 AppleAI 策略组，去广告持续开启。 |
 | [quanx/AppleFlow.list](quanx/AppleFlow.list) | **Quantumult X 推荐版**：5 条直连、38 条交给独立的 `AppleAI` 策略组；可为 AI 服务选择与 Loon 相同的节点。 |
 | [apple-services.list](apple-services.list) | Quantumult X 原订阅地址的兼容版：同样的 43 条规则；将 `AppleAI` 替换为内置 `proxy`，无需另建策略组。 |
 | [quanx/Overseas-Adblock.conf](quanx/Overseas-Adblock.conf) | Quantumult X 海外独立配置：去广告，其余流量直连。 |
@@ -14,7 +14,7 @@
 
 两份 Quantumult X 规则**二选一**，不要同时导入。以 Loon 插件的 `[Rule]` 为分流事实源，三份文件的域名及精确/后缀匹配方式须保持一致；只适配客户端语法和代理策略名。基于 [AppleFlow](https://github.com/Kianuni/AppleFlow)，原作者 Kianuni，MIT 许可保留于规则文件。
 
-## 推荐新方案：一个配置、国内 / 海外切换
+## 推荐新方案：一个配置、国内 / 海外切换（独立 AI）
 
 [quanx/Lei-Lite.conf](quanx/Lei-Lite.conf) 是根据两轮功能筛选新建的公开轻量模板，不覆盖现有 Loon、AppleFlow 或海外独立模板。
 
@@ -24,16 +24,16 @@ https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/quanx/Lei-Lite.conf
 
 **首次安装**：先将国内原配置备份至本地或 iCloud，保存新模板为另一份本地配置后在 QuanX 中关联它（不要覆盖唯一的旧配置，也不要以不可编辑的远程关联代替本地副本）。在客户端本地添加新生成的私人节点订阅。若需重写的 HTTPS 解密，在设备上重新生成、自行信任新 MITM CA，并移除旧证书的信任；切勿复制旧凭证到公开仓库。域名拒绝类广告拦截不需要 MITM。
 
-### 切换
+### 切换（v1.1，保留独立 AI 分流）
 
-保持彩色风车（规则分流模式），不切换客户端的全局直连模式。在首页的静态策略组选择：
+保持彩色风车（规则分流模式），不要切换客户端的全局直连模式，以保留广告 REJECT。在首页控制两个静态策略组：
 
-| 网络模式 | 结果 |
-| --- | --- |
-| `direct` | 海外：除广告拦截及已启用的重写效果外，分流的出口为直连。 |
-| `国内代理` | 国内：选择好的手动代理节点承接 AppleAI、境外域名及兜底流量；国内域名与 Siri 相关直连规则保持直连。 |
+| 使用场景 | 网络模式 | AppleAI |
+| --- | --- | --- |
+| 国内 | `国内代理` | `AI专用节点` |
+| 海外（无代理） | `direct` | `direct` |
 
-先在 `国内代理` 下选择节点或地域，再在其地域组中选择实际节点，之后日常只需要切换 `网络模式`。未知地域可在内置 `proxy` 中手动选节点。本版没有周期性测速策略。为了实现统一切换，AppleAI 与一般境外流量共用所选节点；不再单独指定另一个 AppleAI 出口。若特别需要分开出口，建议先真机验证后再设计独立策略。
+首次使用时，在 `国内代理` 下手动选择日常节点或地域，在 `AI专用节点` 中独立选择 Loon 已验证的 AI 节点。AppleFlow 的 5 条 Siri 等直连及 38 条 Apple/AI 代理规则保持不变；后者命中 AppleAI，不经日常代理组。ChatGPT、Gemini、Claude 和 Apple Intelligence 可与一般境外流量使用不同出口，即使两个节点所在地区相同也可以分别选择。切换海外时两组都应选择 direct，广告拦截和重写保持启用，无需重新导入配置。未确认 QuanX 有原生联动两个独立策略组的一键切换能力，因此不牺牲 AI 独立性来强求一键。若只切换网络模式，AppleAI 会维持原来的选择。本版不使用周期性测速策略。
 
 ### 保留及取舍
 
@@ -46,11 +46,11 @@ https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/quanx/Lei-Lite.conf
 ### 验收（真机尚未完成）
 
 1. 资源更新无报错；私人订阅加入后各地域组候选能显示。
-2. `网络模式 → direct`：检查广告请求命中 reject，正常网站命中 direct，AppleAI 经模式组最终为 direct；验证已启用重写与普通上网。
-3. `网络模式 → 国内代理`：检查国内域名直连、Siri 直连、AppleAI 通过选定节点，未命中规则的流量经同一模式组。
+2. `网络模式 → direct` 且 `AppleAI → direct`：检查广告请求命中 reject，普通网站及 AI 请求最终均为 direct；验证已启用重写与普通上网。
+3. `网络模式 → 国内代理` 且 `AppleAI → AI专用节点`：选择不同节点，确认普通境外请求和 AI 请求分别走预期节点、国内域名与 Siri 直连、广告依旧命中 reject。只更改其中一个代理组，另一个出口不应改变。
 4. 在实际国内网络验证微信、银行、Apple 服务和所选 APP。重写导致异常时单独停用对应资源，不删除配置；若新配置整体异常，切回旧本地备份。
 
-已静态核对策略出口收敛、8 个重写资源、6 份远程分流以及无凭证/定时测速。客户端对嵌套策略组的实际切换仍待以上验证；独立的海外配置继续作为无重写、无节点的备用方案。
+已静态核对独立 AI 策略、8 个重写资源、6 份远程分流以及无凭证/定时测速。客户端对嵌套策略组的实际切换仍待以上验证；独立的海外配置继续作为无重写、无节点的备用方案。
 
 ## Quantumult X 使用
 
