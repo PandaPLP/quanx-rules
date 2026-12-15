@@ -1,0 +1,59 @@
+name: QuanX public resource audit
+
+on:
+  schedule:
+    # Beijing 09:17 daily; GitHub may delay scheduled runs.
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'quanx/Lei-Lite.conf'
+      - 'audit/**'
+      - '.github/workflows/quanx-resource-audit.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: quanx-resource-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test static monitor
+        run: python3 -m unittest discover -s audit -v
+      - name: Retrieve latest retained audit snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p previous
+          prior="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name=quanx-audit-state -f per_page=100 \
+            --jq '.artifacts | map(select(.expired == false and .workflow_run.head_branch == "main")) | sort_by(.created_at) | reverse | .[0].workflow_run.id // empty')"
+          if [ -n "$prior" ]; then
+            gh run download "$prior" --repo "$GITHUB_REPOSITORY" --name quanx-audit-state --dir previous
+            test -s previous/state.json
+          else
+            echo 'No retained snapshot: this run records a baseline, not a security certification.'
+          fi
+      - name: Check public dependencies without executing them
+        run: |
+          python3 audit/quanx_resources.py --profile quanx/Lei-Lite.conf --previous previous/state.json --output audit-output
+          cat audit-output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save report and comparison state
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: quanx-audit-state
+          path: audit-output/
+          retention-days: 30
+          if-no-files-found: error
