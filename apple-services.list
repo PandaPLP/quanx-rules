@@ -1,18 +1,77 @@
-host, api-siri-prod.apple.com, proxy
-host, cp4.cloudflare.com, proxy
+# AppleFlow · Quantumult X 分流（与 Loon 1.0.1 的 [Rule] 逐条同步）
+# Source: https://github.com/PandaPLP/quanx-rules/blob/main/loon/AppleFlow-PROXY-fixed.plugin
+# Upstream: https://github.com/Kianuni/AppleFlow — Kianuni, MIT
+# 兼容原订阅地址；使用内置 proxy。独立 AppleAI 策略组版见 quanx/AppleFlow.list，二选一。
+# 请勿为本混合规则设置 force-policy，否则 DIRECT/PROXY 区分将丢失。
+# [General] 的 dns_exclusion_list 需单独合并到客户端配置，见仓库 README。
+
+# 1. 中文 Siri 与普通话来电筛选直连
+host-suffix, guzzoni.apple.com, direct
+host-suffix, siri.apple.com, direct
+host, dejavu.apple.com, direct
+host, sequoia.apple.com, direct
+host-suffix, smoot.apple.com, direct
+
+# 2. Apple Intelligence PCC 隐私云计算与区域准入
 host, gspe1-ssl.ls.apple.com, proxy
-host, guzzoni.apple.com, proxy
-host, seed-sequoia.siri.apple.com, proxy
-host, seed-swallow.siri.apple.com, proxy
-host, seed.siri.apple.com, proxy
+host-suffix, issuer.apple.com, proxy
+host-suffix, ropes.apple.com, proxy
 host, mask-api.icloud.com, proxy
+host, mask.icloud.com, proxy
 host, mask-h2.icloud.com, proxy
-host, mask.apple-dns.net, proxy
-host, mask-api.fe.apple-dns.net, proxy
+host, ss-cleanup-proxy-prod.us-east-1m.app.apple.com, proxy
+host-suffix, app.apple.com, proxy
 host-suffix, apple-relay.apple.com, proxy
 host-suffix, apple-relay.cloudflare.com, proxy
 host-suffix, apple-relay.fastly-edge.com, proxy
-host-suffix, apple-relay.mask.apple-dns.net, proxy
-host-suffix, siri.com, proxy
-host-suffix, smoot.apple.com, proxy
-host-suffix, issuer.apple.com, proxy
+host-suffix, apple-relay.akamaized.net, proxy
+host-suffix, cp4.cloudflare.com, proxy
+
+# 3. Siri ChatGPT 扩展与视觉智能
+host-suffix, openai.com, proxy
+host-suffix, chatgpt.com, proxy
+host-suffix, chat.com, proxy
+host-suffix, sora.com, proxy
+host-suffix, oaistatic.com, proxy
+host-suffix, oaiusercontent.com, proxy
+host-suffix, oaistatsig.com, proxy
+host-suffix, openai.com.cdn.cloudflare.net, proxy
+host, openai-api.arkoselabs.com, proxy
+host-suffix, chatgpt.livekit.cloud, proxy
+host-suffix, host.livekit.cloud, proxy
+host-suffix, turn.livekit.cloud, proxy
+host, lens.google.com, proxy
+host-suffix, gemini.google.com, proxy
+host, gemini.gstatic.com, proxy
+host, generativelanguage.googleapis.com, proxy
+host, proactivebackend-pa.googleapis.com, proxy
+host, robinfrontend-pa.googleapis.com, proxy
+host, aistudio.google.com, proxy
+host, alkalimakersuite-pa.clients6.google.com, proxy
+host-suffix, deepmind.google, proxy
+host-suffix, anthropic.com, proxy
+host-suffix, claude.ai, proxy
+host-suffix, claude.com, proxy
+host-suffix, claudeusercontent.com, proxy
+
+# MIT License
+# 
+# Copyright (c) 2026 Kianuni
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
