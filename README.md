@@ -39,6 +39,14 @@ https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/quanx/Lei-Lite.conf
 
 首次使用时，在 `国内代理` 下手动选择日常节点或地域，在 `AI专用节点` 中独立选择 Loon 已验证的 AI 节点。AppleFlow 的 5 条 Siri 等直连及 38 条 Apple/AI 代理规则保持不变；后者命中 AppleAI，不经日常代理组。ChatGPT、Gemini、Claude 和 Apple Intelligence 可与一般境外流量使用不同出口，即使两个节点所在地区相同也可以分别选择。切换海外时两组都应选择 direct，广告拦截和重写保持启用，无需重新导入配置。未确认 QuanX 有原生联动两个独立策略组的一键切换能力，因此不牺牲 AI 独立性来强求一键。若只切换网络模式，AppleAI 会维持原来的选择。本版不使用周期性测速策略。
 
+### Spotify 固定直连（v1.5）
+
+两种网络模式中，Spotify 服务按 blackmatrix7 的原生 Quantumult X 规则集直连，不增加策略组。该资源位于通用广告规则之后、境外分流之前；仍允许广告规则拦截匹配请求。当前已读取上游 30 条规则，国内真实网络的登录、搜索和在线播放仍需验证。若不可用，禁用或删除 `Spotify直连` 资源即可恢复原分流。已安装用户只需在现有 `[filter_remote]` 中微信直连与境外分流之间新增这一行；不要覆盖含私人节点和证书的本地配置：
+
+```ini
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Spotify/Spotify.list, tag=Spotify直连, force-policy=direct, update-interval=604800, opt-parser=false, enabled=true
+```
+
 ### 保留及取舍
 
 - AdRules、Unbreak 误拦截修正、AppleFlow、微信直连、境外与国内分流均已配置。
@@ -54,7 +62,7 @@ https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/quanx/Lei-Lite.conf
 3. `网络模式 → 国内代理` 且 `AppleAI → AI专用节点`：选择不同节点，确认普通境外请求和 AI 请求分别走预期节点、国内域名与 Siri 直连、广告依旧命中 reject。只更改其中一个代理组，另一个出口不应改变。
 4. 在实际国内网络验证微信、银行、Apple 服务和所选 APP。重写导致异常时单独停用对应资源，不删除配置；若新配置整体异常，切回旧本地备份。
 
-已静态核对独立 AI 策略、8 个重写资源、6 份远程分流以及无凭证/定时测速。客户端对嵌套策略组的实际切换仍待以上验证；独立的海外配置继续作为无重写、无节点的备用方案。
+已静态核对独立 AI 策略、8 个重写资源、7 份启用的远程分流（另 1 份备用停用）以及无凭证/定时测速。客户端对嵌套策略组的实际切换仍待以上验证；独立的海外配置继续作为无重写、无节点的备用方案。
 
 ## Quantumult X 使用
 
