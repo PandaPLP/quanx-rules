@@ -14,6 +14,10 @@
 
 两份 Quantumult X 规则**二选一**，不要同时导入。以 Loon 插件的 `[Rule]` 为分流事实源，三份文件的域名及精确/后缀匹配方式须保持一致；只适配客户端语法和代理策略名。基于 [AppleFlow](https://github.com/Kianuni/AppleFlow)，原作者 Kianuni，MIT 许可保留于规则文件。
 
+## Lei Resource Parser · v1.0.0（候选版）
+
+新增独立客户端资源解析器，支持从 YToo 完整配置提取 AnyTLS 节点并在每次资源更新时应用精确 DNS alias 映射；兼容常见原生及 URI/Base64 节点。**先在本地配置副本试用**，不自动替换正式模板的全局解析器（知乎 JS 等仍有兼容边界）。[安装、兼容范围、测试和回退](quanx/parsers/README.md) · [解析器](quanx/parsers/lei-resource-parser-v1.js) · [测试](tests/lei-resource-parser.test.cjs)。44 项自动测试已通过，实际 YToo 下载和真机连接尚待验证。不得将私人订阅或节点凭证提交本仓库。
+
 ## 推荐新方案：一个配置、国内 / 海外切换（独立 AI）
 
 [quanx/Lei-Lite.conf](quanx/Lei-Lite.conf) 是根据两轮功能筛选新建的公开轻量模板，不覆盖现有 Loon、AppleFlow 或海外独立模板。
