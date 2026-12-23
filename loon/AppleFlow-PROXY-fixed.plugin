@@ -1,11 +1,12 @@
 #!name = AppleFlow · Apple 智能与中文 Siri 分流
 #!icon = https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/loon/icons/appleflow.png
-#!desc = 零 MitM 极简分流：保障中文 Siri 与普通话来电筛选真实 IP 直连，将 Apple Intelligence PCC 与 ChatGPT/视觉智能置顶分流至美区策略组。
+#!desc = 零 MitM 极简分流：保障中文 Siri 与普通话来电筛选真实 IP 直连，将 Apple Intelligence PCC 与 ChatGPT/视觉智能置顶分流至 PROXY（导入后请在 Loon 插件配置页「策略选择」中绑定你的低延迟美国策略组）。
 #!openUrl = https://kianuni.github.io/AppleFlow/
 #!author = Kianuni[https://github.com/Kianuni/AppleFlow]
 #!homepage = https://github.com/Kianuni/AppleFlow
-#!system = ios, ipados, macos
-#!version = 1.0.1
+#!system = iOS, iPadOS, macOS
+#!date = 2026-12-23
+#!version = 1.0.4
 
 [General]
 skip-proxy = guzzoni.apple.com
@@ -19,17 +20,24 @@ DOMAIN, dejavu.apple.com, DIRECT
 DOMAIN, sequoia.apple.com, DIRECT
 DOMAIN-SUFFIX, smoot.apple.com, DIRECT
 
-# 2. Apple Intelligence PCC 隐私云计算与区域准入
+# 2. Apple Intelligence PCC 隐私云计算与区域准入（Loon 插件规则通过 PROXY 自动关联插件页所选策略组）
 DOMAIN, gspe1-ssl.ls.apple.com, PROXY
+DOMAIN, gs-loc-cn.apple.com, PROXY
+DOMAIN, api-siri-prod.apple.com, PROXY
+DOMAIN, bag.itunes.apple.com, PROXY
+DOMAIN-SUFFIX, smp-device-content.apple.com, PROXY
 DOMAIN-SUFFIX, issuer.apple.com, PROXY
 DOMAIN-SUFFIX, ropes.apple.com, PROXY
 DOMAIN, mask-api.icloud.com, PROXY
+DOMAIN, mask-api.fe2.apple-dns.net, PROXY
 DOMAIN, mask.icloud.com, PROXY
 DOMAIN, mask-h2.icloud.com, PROXY
 DOMAIN, ss-cleanup-proxy-prod.us-east-1m.app.apple.com, PROXY
 DOMAIN-SUFFIX, app.apple.com, PROXY
 DOMAIN-SUFFIX, apple-relay.apple.com, PROXY
+DOMAIN, apple-relay.mask.apple-dns.net, PROXY
 DOMAIN-SUFFIX, apple-relay.cloudflare.com, PROXY
+DOMAIN, apple-carry-relay.cloudflare.com, PROXY
 DOMAIN-SUFFIX, apple-relay.fastly-edge.com, PROXY
 DOMAIN-SUFFIX, apple-relay.akamaized.net, PROXY
 DOMAIN-SUFFIX, cp4.cloudflare.com, PROXY
@@ -60,11 +68,12 @@ DOMAIN-SUFFIX, anthropic.com, PROXY
 DOMAIN-SUFFIX, claude.ai, PROXY
 DOMAIN-SUFFIX, claude.com, PROXY
 DOMAIN-SUFFIX, claudeusercontent.com, PROXY
+DOMAIN-SUFFIX, x.ai, PROXY
+DOMAIN-SUFFIX, grok.com, PROXY
 
-# Local PROXY compatibility fix; not an upstream release.
-# Source: https://github.com/Kianuni/AppleFlow/blob/main/modules/AppleFlow.plugin
-# Removed unused persistent select; AI rules use Loon native PROXY binding.
-# Bind PROXY to your intended policy in Loon. No credentials are included.
+# Local mirror of upstream v1.0.4; rule logic unchanged.
+# Source: https://github.com/Kianuni/AppleFlow/blob/9f231c11af4c886c1843455d6b5a0c8089b11e95/modules/AppleFlow.plugin
+# Bind plugin PROXY to AppleAI in Loon.
 #
 # MIT License
 # 
