@@ -1,0 +1,21 @@
+#!name = 捷停车 · 每日签到
+#!desc = 仅保存本人登录态、查询停车币和每日签到。默认每天08:00，失败不自动重试；使用前请确认平台允许。首次打开微信捷停车小程序完成登录。
+#!author = PandaPLP
+#!homepage = https://github.com/PandaPLP/quanx-rules/blob/main/loon/JTC-SignIn.md
+#!system = iOS, iPadOS
+#!version = 1.0.0
+#!date = 2026-12-25
+
+[Argument]
+schedule = input,"0 8 * * *",tag=签到时间（Cron）
+capture = switch,true,tag=捕获或刷新登录态
+daily = switch,true,tag=启用定时签到
+
+[Script]
+response if ${url} ~= /^https:\/\/www\.jslife\.com\.cn\/wxhttp\/weixin\/xcx\/get_openid_by_code(?:\?|$)/ && ${response.status} == 200 then script("https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/loon/JTC-SignIn.js", "capture") with enable=${capture}, tag="捷停车登录态", requires_body=true, timeout=20
+cron ${schedule} then script("https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/loon/JTC-SignIn.js", "daily") with enable=${daily}, tag="捷停车每日签到", timeout=60
+generic then script("https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/loon/JTC-SignIn.js", "daily") with tag="捷停车手动签到", timeout=60
+generic then script("https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/loon/JTC-SignIn.js", "clear") with tag="捷停车清除登录态", timeout=10
+
+[MITM]
+hostname = www.jslife.com.cn
