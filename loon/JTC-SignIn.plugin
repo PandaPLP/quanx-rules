@@ -1,10 +1,10 @@
 #!name = 捷停车 · 原版任务
-#!desc = 仅封装作者原始 jtc.js，需先将原文件放入 Loon 的 iCloud Scripts 文件夹。保留原版行为；首次手动测试后开启定时任务。使用前请确认平台允许。
+#!desc = 仅封装作者原始 jtc.js，需先将原文件放入 Loon 的 iCloud Scripts 文件夹。保留原版行为，新增独立手动清除登录态；首次手动测试后开启定时任务。使用前请确认平台允许。
 #!author = PandaPLP（仅插件封装）
 #!homepage = https://github.com/PandaPLP/quanx-rules/blob/main/loon/JTC-SignIn.md
 #!system = iOS, iPadOS
 #!loon_version = 3.5.1(983)
-#!version = 1.1.0
+#!version = 1.1.1
 #!date = 2026-12-25
 
 [Argument]
@@ -16,6 +16,7 @@ daily = switch,false,type=boolean,tag=启用定时任务
 response if ${url} ~= /^https?:\/\/www\.jslife\.com\.cn\/wxhttp\// then script("jtc.js") with enable=${capture}, tag="捷停车登录态", requires_body=true, timeout=20
 cron ${schedule} then script("jtc.js") with enable=${daily}, tag="捷停车每日任务", timeout=300
 generic then script("jtc.js") with tag="捷停车手动任务", timeout=300
+generic then script("https://raw.githubusercontent.com/PandaPLP/quanx-rules/main/loon/JTC-ClearLogin.js") with tag="捷停车清除全部登录态", timeout=10
 
 [MITM]
 hostname = www.jslife.com.cn
